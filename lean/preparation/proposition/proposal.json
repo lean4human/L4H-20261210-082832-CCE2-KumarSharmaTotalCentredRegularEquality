@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$G$ is finite, simple, undirected, connected, and $r$-regular for some integer $r\\ge 0$. Its order satisfies $n\\ge 2$.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (α : ℝ) (r : ℕ), 0 < α → α < 1 → G.Connected → G.IsRegularOfDegree r →\n    2 ≤ Fintype.card V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real parameter satisfies $0<\\alpha<1$.",
+      "id": "interior-parameter",
+      "lean_fragment": "(α : ℝ) (r : ℕ), 0 < α → α < 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The average degree of a graph $H$ with at least one vertex is $\\sum_{u\\in V(H)}d_H(u)/|V(H)|=2|E(H)|/|V(H)|$.",
+      "id": "mean-degree",
+      "lean_fragment": "(∑ u, (G.degree u : ℝ)) / Fintype.card V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_\\alpha(G)=\\alpha D(G)+(1-\\alpha)A(G),\\qquad C_\\alpha(G)=A_\\alpha(G)-\\alpha\\frac{2m}{n}I_n.",
+      "id": "centred-matrix",
+      "lean_fragment": "α • G.degMatrix ℝ + (1 - α) • G.adjMatrix ℝ -\n    (α * KumarSharmaEquality.averageDegree G) • 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The centred energy is $E_\\alpha(G)=\\|C_\\alpha(G)\\|_*$, where the trace norm of a real symmetric matrix is the sum of the absolute values of its eigenvalues, counted with multiplicity.",
+      "id": "centred-energy",
+      "lean_fragment": "∑ i, |(KumarSharmaEquality.centredMatrix_hermitian G α).eigenvalues i|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $G-v$ is induced on $V(G)\\setminus\\{v\\}$.",
+      "id": "induced-deletion",
+      "lean_fragment": "def KumarSharmaEquality.deleteVertex {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (v : V) : SimpleGraph {u : V // u ≠ v} :=\n  G.induce {u | u ≠ v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\ell^C_\\alpha(G)=\\sum_{v\\in V(G)}\\bigl(E_\\alpha(G)-E_\\alpha(G-v)\\bigr).",
+      "id": "total-signed-deletion",
+      "lean_fragment": "∑ v, (KumarSharmaEquality.centredEnergy G α -\n    KumarSharmaEquality.centredEnergy (KumarSharmaEquality.deleteVertex G v) α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\ell^C_\\alpha(G)=2E_\\alpha(G)\\quad\\Longleftrightarrow\\quad |V(G)|=2.",
+      "id": "complete-classification",
+      "lean_fragment": "(KumarSharmaEquality.totalCentredDeletionEnergy G α =\n      2 * KumarSharmaEquality.centredEnergy G α ↔ Fintype.card V = 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-638ff8342a9be3043afb894ad352c0b1755083fc",
+  "reading": {
+    "en": {
+      "contribution": "The proposition formalizes the complete connected regular classification for all finite simple graphs of order at least two and all interior real parameters. It asserts that equality occurs exactly for the complete graph on two vertices.",
+      "credit": "Ravinder Kumar and Piyush Sharma posed the question in the conclusion of their 2026 paper on local energy and vertex deletion for the adjacency and degree matrix mixture. Their Theorems Fifteen and Nineteen establish the bound and connected nonregular strictness. The Trureturing project supplies the complete regular connected classification in the fixed prior solution.",
+      "motivation": "The total centred deletion bound becomes especially simple for regular graphs. Kumar and Sharma establish strictness for connected nonregular graphs at parameters strictly between zero and one. They ask which connected regular graphs attain equality in that range.",
+      "statement": "Let $G$ be a finite simple undirected graph with $n=|V(G)|\\ge 2$ vertices and $m=|E(G)|$ edges. Write $A(G)$ for its adjacency matrix and $D(G)$ for the diagonal matrix of vertex degrees. For $0<\\alpha<1$ define\n\n$$\nA_\\alpha(G)=\\alpha D(G)+(1-\\alpha)A(G),\\qquad C_\\alpha(G)=A_\\alpha(G)-\\alpha\\frac{2m}{n}I_n.\n$$\n\nThe centred energy is $E_\\alpha(G)=\\|C_\\alpha(G)\\|_*$, where the trace norm of a real symmetric matrix is the sum of the absolute values of its eigenvalues, counted with multiplicity. Use the same definition for every induced deletion $G-v$, with the degree matrix and mean degree of $G-v$ itself. The total centred deletion energy is\n\n$$\n\\ell^C_\\alpha(G)=\\sum_{v\\in V(G)}\\bigl(E_\\alpha(G)-E_\\alpha(G-v)\\bigr).\n$$\n\nFor regular $G$, Theorem 15 gives $\\ell^C_\\alpha(G)\\le 2E_\\alpha(G)$. Classify equality among connected regular graphs in the interior parameter range. The target is the assertion that for every finite connected regular graph $G$ of order at least two and every $0<\\alpha<1$,\n\n$$\n\\ell^C_\\alpha(G)=2E_\\alpha(G)\\quad\\Longleftrightarrow\\quad |V(G)|=2.\n$$",
+      "title": "Kumar–Sharma’s equality problem for total centred energy of connected regular graphs"
+    },
+    "zh": {
+      "contribution": "此命题形式化地刻画任意阶数至少为二的有限连通正则简单图在任意内点实参数下达到总中心化能量界等号的情形，断言等号恰在二阶完全图成立。",
+      "credit": "Ravinder Kumar 与 Piyush Sharma 在二零二六年论文结论中提出此问。定理十五证明总能量界，定理十九证明内点参数下连通非正则图的严格性。Trureturing 项目的固定既有形式化定理给出完整的连通正则图等号分类。",
+      "motivation": "原论文的总中心化删点能量界在正则图上化为原图中心化能量的两倍。Kumar 与 Sharma 已证明参数严格介于零与一之间时连通非正则图满足严格不等式，并进一步询问连通正则图的等号分类。",
+      "statement": "设 $G$ 为有限无向简单图，顶点数为 $n=|V(G)|\\ge 2$，边数为 $m=|E(G)|$。记 $A(G)$ 为邻接矩阵，$D(G)$ 为顶点度数组成的对角矩阵。当 $0<\\alpha<1$ 时，定义\n\n$$\nA_\\alpha(G)=\\alpha D(G)+(1-\\alpha)A(G),\\qquad C_\\alpha(G)=A_\\alpha(G)-\\alpha\\frac{2m}{n}I_n.\n$$\n\n中心化能量为 $E_\\alpha(G)=\\|C_\\alpha(G)\\|_*$，其中实对称矩阵的迹范数等于按重数计的特征值绝对值之和。对每个删点诱导子图 $G-v$ 也采用同一定义，使用该子图自身的度矩阵和平均度。定义总中心化删点能量\n\n$$\n\\ell^C_\\alpha(G)=\\sum_{v\\in V(G)}\\bigl(E_\\alpha(G)-E_\\alpha(G-v)\\bigr).\n$$\n\n对于正则图 $G$，定理 15 给出 $\\ell^C_\\alpha(G)\\le 2E_\\alpha(G)$。原题要求分类内点参数范围内达到等号的连通正则图。本题目标断言，对任意阶数至少为二的有限连通正则图 $G$ 及任意 $0<\\alpha<1$，均有\n\n$$\n\\ell^C_\\alpha(G)=2E_\\alpha(G)\\quad\\Longleftrightarrow\\quad |V(G)|=2.\n$$",
+      "title": "Kumar–Sharma 关于连通正则图总中心化能量的等号分类问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082832-CCE2-KumarSharmaTotalCentredRegularEquality",
+  "review_scope": {
+    "boundary_cases": "The source order is at least two. Each deletion is nonempty, with singleton deletions of zero centred energy at order two. Both parameter hypotheses are strict. Theorem Twenty gives the separate degree criterion at parameter one.",
+    "correspondence": {
+      "conclusion": "Equality between the total centred deletion energy and twice the original centred energy is equivalent in both directions to graph order exactly two.",
+      "correspondence": "The degree sum identity identifies the frozen mean degree with twice the number of edges divided by the order. Real symmetric trace norms equal the eigenvalue absolute sums. Induced deletions recompute degrees and mean degree in each retained vertex subtype. The resulting equality and graph cardinality match the fixed upstream theorem.",
+      "definitions": "Equations One, Three and Four on page two define the weighted degree-adjacency matrix, the mean-eigenvalue shift and the centred trace norm. The induced vertex deletion and the signed total difference are defined immediately around them. All objects have matching frozen Lean definitions.",
+      "hypotheses": "Theorem Fifteen applies to finite simple undirected graphs of order at least two. The conclusion asks about connected regular graphs for real parameters strictly between zero and one. The frozen antecedents give all these restrictions, using a natural-number regular degree.",
+      "reviewer": "site-review--iZMt1YgXuiOTXt9XfQuGTX-KR-lenZoYa9l6Uf1jpo",
+      "scope": "This is the second question introduced by Further questions concern in the conclusion. The remaining questions concern disconnected centred equality, an optimal degree-deviation coefficient at fixed parameter and order, and equality for the uncentred trace norm at parameters strictly between zero and one half.",
+      "source_statement": "The second question in Section Four, printed page fourteen, asks about equality among regular connected graphs in the total centred bound over the interior parameter range. The frozen proposition gives the complete candidate classification, with equality exactly at order two."
+    },
+    "dependencies": "The frozen target uses Mathlib finite simple graphs, real matrices, Hermitian eigenvalues and finite sums. The graph degree sum identity and real symmetric trace-norm characterization establish the definition correspondence. The solution adapter awaits server and topic CI verification.",
+    "domains": "The vertex type is arbitrary and finite in Type. SimpleGraph supplies undirected loopless adjacency, and finite decidability instances support the graph matrices. The natural-number degree and real parameter are universally quantified.",
+    "nonvacuity": "The complete graph on two vertices satisfies the hypotheses for every interior real parameter. Both retained graphs have zero centred energy, giving equality. Larger complete graphs also satisfy the graph and parameter hypotheses.",
+    "preparer": "site-publication-638ff8342a9be3043afb894ad352c0b1755083fc",
+    "reviewer": "site-review--iZMt1YgXuiOTXt9XfQuGTX-KR-lenZoYa9l6Uf1jpo",
+    "source_sha256": "fe4087e75bdf433eab5be57662ad2c2d6bcd45b85ad93a0a5a0e78b2332d6e55",
+    "target_digest": "8ba56aaea43356f163edbd2ec882b42a31717d9b1150019a77ada911db2e806b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ravinder Kumar",
+      "Piyush Sharma"
+    ],
+    "locator": "§4 (Conclusion), printed p. 14 / PDF p. 14, second question in the paragraph beginning “The centred deletion bounds now have a complete equality classification”: “equality among regular connected graphs in the total centred bound for that range”. The parameter is strictly between zero and one.",
+    "path": "README.md",
+    "prior_credit": "Kumar and Sharma prove the total bound in Theorem Fifteen and strictness for connected nonregular graphs in Theorem Nineteen. Their conclusion asks for the remaining connected regular equality classification. The Trureturing project proves that equality in the interior parameter range occurs exactly for the complete graph on two vertices, as recorded in the fixed prior-solution reference.",
+    "revision": "638ff8342a9be3043afb894ad352c0b1755083fc",
+    "sha256": "fe4087e75bdf433eab5be57662ad2c2d6bcd45b85ad93a0a5a0e78b2332d6e55"
+  },
+  "source_digest": "fe4087e75bdf433eab5be57662ad2c2d6bcd45b85ad93a0a5a0e78b2332d6e55",
+  "sources": {
+    "README.md": {
+      "sha256": "fe4087e75bdf433eab5be57662ad2c2d6bcd45b85ad93a0a5a0e78b2332d6e55"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators Matrix\n\nnoncomputable def KumarSharmaEquality.averageDegree {V : Type} [Fintype V]\n    [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ :=\n  (∑ u, (G.degree u : ℝ)) / Fintype.card V\n\nnoncomputable def KumarSharmaEquality.centredMatrix {V : Type} [Fintype V]\n    [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ) : Matrix V V ℝ :=\n  α • G.degMatrix ℝ + (1 - α) • G.adjMatrix ℝ -\n    (α * KumarSharmaEquality.averageDegree G) • 1\n\nprivate theorem KumarSharmaEquality.centredMatrix_hermitian {V : Type} [Fintype V]\n    [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ) :\n    (KumarSharmaEquality.centredMatrix G α).IsHermitian :=\n  (((G.isHermitian_degMatrix ℝ).smul (IsSelfAdjoint.all α)).add\n    ((G.isHermitian_adjMatrix ℝ).smul (IsSelfAdjoint.all (1 - α)))).sub\n    (isHermitian_one.smul (IsSelfAdjoint.all (α * KumarSharmaEquality.averageDegree G)))\n\nnoncomputable def KumarSharmaEquality.centredEnergy {V : Type} [Fintype V]\n    [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ) : ℝ :=\n  ∑ i, |(KumarSharmaEquality.centredMatrix_hermitian G α).eigenvalues i|\n\ndef KumarSharmaEquality.deleteVertex {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (v : V) : SimpleGraph {u : V // u ≠ v} :=\n  G.induce {u | u ≠ v}\n\ninstance KumarSharmaEquality.decidableDeletion {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) :\n    DecidableRel (KumarSharmaEquality.deleteVertex G v).Adj :=\n  fun _ _ => inferInstanceAs (Decidable (G.Adj _ _))\n\nnoncomputable def KumarSharmaEquality.totalCentredDeletionEnergy {V : Type} [Fintype V]\n    [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ) : ℝ :=\n  ∑ v, (KumarSharmaEquality.centredEnergy G α -\n    KumarSharmaEquality.centredEnergy (KumarSharmaEquality.deleteVertex G v) α)\n\n/-- Classification of equality in the total centred bound for connected regular graphs. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (α : ℝ) (r : ℕ), 0 < α → α < 1 → G.Connected → G.IsRegularOfDegree r →\n    2 ≤ Fintype.card V →\n    (KumarSharmaEquality.totalCentredDeletionEnergy G α =\n      2 * KumarSharmaEquality.centredEnergy G α ↔ Fintype.card V = 2)\n",
+    "state": "preparing",
+    "target_digest": "8ba56aaea43356f163edbd2ec882b42a31717d9b1150019a77ada911db2e806b"
+  },
+  "target_id": "proposition"
+}

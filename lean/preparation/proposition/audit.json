@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Graphs of orders zero and one are outside Theorem Fifteen. Degree zero cannot occur on a connected graph of order at least two.",
+      "clause": "graph-domain",
+      "conclusion": "The classification applies to all graphs satisfying the stated hypotheses, without a restriction on the possible positive regular degrees.",
+      "definitions": "SimpleGraph enforces symmetric loopless adjacency. The vertex cardinality is the graph order, and regularity assigns the same degree to every vertex.",
+      "dependencies": "Mathlib supplies finite simple graphs, cardinalities, connectedness and regularity. The decidable instances exist on finite discrete graphs.",
+      "hypotheses": "Connectedness, regularity and order at least two are explicit assumptions. Finite decidability instances supply the graph operations.",
+      "nonvacuity": "The complete graph on two vertices has degree one and is connected. Complete graphs of larger order are also included.",
+      "quantifiers": "Every finite vertex type, every simple graph, every real parameter and every natural-number regular degree are universally quantified.",
+      "scope_and_credit": "Page two supplies the graph definition. Theorem Fifteen and the second question on page fourteen impose precisely this graph scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one are excluded. Theorem Twenty supplies a distinct classification at the endpoint one.",
+      "clause": "interior-parameter",
+      "conclusion": "The equality classifier is asserted separately for each parameter in the entire interior interval.",
+      "definitions": "The parameter is a real weight for the degree matrix, with its complement the weight for the adjacency matrix.",
+      "dependencies": "Mathlib supplies real order and arithmetic, without a restriction to rational or discrete weights.",
+      "hypotheses": "The two strict implications impose exactly the interior interval referenced by the words that range in the conclusion.",
+      "nonvacuity": "The real number one half satisfies both strict inequalities and is permitted for every eligible graph.",
+      "quantifiers": "Every real parameter strictly between zero and one is quantified independently for each eligible graph.",
+      "scope_and_credit": "The conclusion on page fourteen explicitly specifies the range for the second original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has mean degree zero with denominator one. Total real division at zero order creates no case in the target.",
+      "clause": "mean-degree",
+      "conclusion": "This supplies the mean degree used to centre both the original matrix and every independently constructed retained matrix.",
+      "definitions": "The real sum of vertex degrees divided by the order equals twice the edge count divided by the order by the degree sum identity.",
+      "dependencies": "Mathlib degree, finite sums and cardinality provide this definition. The standard degree sum identity establishes equivalence to the paper.",
+      "hypotheses": "The order of the source is at least two and each deletion has order at least one, ensuring positive denominators.",
+      "nonvacuity": "The complete graph on two vertices has mean degree one and both of its induced deletions have mean degree zero.",
+      "quantifiers": "The mean degree definition applies to each finite graph passed to it, including the source and every deletion.",
+      "scope_and_credit": "Page two, equation Three, specifies twice the edge count divided by the order in the centring constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a regular source, the degree term cancels its shift. Each deletion has its own degree term and centring constant even if it becomes irregular.",
+      "clause": "centred-matrix",
+      "conclusion": "This is exactly the centred matrix in equations One and Three after the mean-degree identity.",
+      "definitions": "The degree and adjacency weights are the parameter and its complement. The scalar mean-eigenvalue shift multiplies the identity matrix.",
+      "dependencies": "Mathlib supplies degree and adjacency matrices, identity and scalar operations. The frozen Hermitian proof proves symmetry for the constructed matrix.",
+      "hypotheses": "The finite decidability data support these matrix constructions. The diagonal degree matrix and undirected adjacency ensure real symmetry.",
+      "nonvacuity": "The order-two complete graph has a nonzero centred matrix for interior parameters. The two singleton deletions have zero matrices.",
+      "quantifiers": "For every finite graph and real parameter the expression constructs a real square matrix on that graph vertex type.",
+      "scope_and_credit": "The expressions come from the first and third equations on page two, with actual graph-dependent centring preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues contribute zero. A singleton with zero centred matrix has zero energy.",
+      "clause": "centred-energy",
+      "conclusion": "The resulting centred energy agrees with equation Four and is used for both original and retained graphs.",
+      "definitions": "For a real symmetric matrix the trace norm equals the sum of absolute eigenvalues. The star subscript denotes this trace norm.",
+      "dependencies": "Mathlib Matrix.IsHermitian.eigenvalues enumerates real eigenvalues, and the frozen symmetry theorem supplies the witness.",
+      "hypotheses": "The frozen real centred matrix has a Hermitian witness constructed from the degree matrix, adjacency matrix and identity.",
+      "nonvacuity": "The complete graph on two vertices has a nonzero centred matrix for interior parameters, giving positive centred energy.",
+      "quantifiers": "The finite sum ranges over the complete indexed eigenvalue list, counting each eigenvalue with its multiplicity.",
+      "scope_and_credit": "The definition and its symmetric-matrix norm characterization are stated immediately around equation Four on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting one vertex from an order-two graph gives a singleton, so every deletion remains nonempty.",
+      "clause": "induced-deletion",
+      "conclusion": "The definition gives the correct argument for recomputing retained graph degrees, mean degree and centred energy.",
+      "definitions": "The induced graph restricts the original adjacency relation to just the retained vertices, keeping all their mutual edges.",
+      "dependencies": "Mathlib SimpleGraph.induce and the finite subtype provide the graph. The frozen decidableDeletion instance provides adjacency decisions.",
+      "hypotheses": "The retained graph inherits finiteness and decidable adjacency, without additional connectedness or regularity assumptions.",
+      "nonvacuity": "Either vertex of the complete graph on two vertices can be removed, leaving the other vertex without edges.",
+      "quantifiers": "For every original vertex, the retained graph has the subtype of every vertex distinct from that chosen vertex.",
+      "scope_and_credit": "The prose immediately preceding equations One through Four on page two defines deletion as the induced graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The signed summands may be negative, as in the paper, and each enters the sum with its original sign.",
+      "clause": "total-signed-deletion",
+      "conclusion": "The signed total agrees with the total centred deletion energy used in equation Twelve, including the subtraction direction.",
+      "definitions": "Each summand is the original centred energy minus the centred energy of that induced vertex-deleted graph.",
+      "dependencies": "Finite sums, real subtraction, centredEnergy and deleteVertex are the exact dependencies of totalCentredDeletionEnergy.",
+      "hypotheses": "The original graph has order at least two, so every term evaluates the energy of a nonempty induced graph.",
+      "nonvacuity": "For order two the two retained graphs have zero centred energy and each term equals the original energy.",
+      "quantifiers": "The sum ranges over every original vertex exactly once, with the same real parameter in each summand.",
+      "scope_and_credit": "Page two defines local and total deletion energy immediately after equation Four. Theorem Fifteen uses this signed total.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The connected simple graph of order two is complete, with singleton deletions of zero centred energy. Orders above two remain fully in scope.",
+      "clause": "complete-classification",
+      "conclusion": "Both implications are asserted. Attaining equality forces order two, and every eligible graph of order two attains equality.",
+      "definitions": "The left side compares the actual centred deletion sum with twice the original centred energy, and the right side is exact order two.",
+      "dependencies": "The fixed upstream result gives the same equivalence. The degree sum identity and matching Hermitian eigenvalue sums connect the frozen definitions.",
+      "hypotheses": "Equation Twelve of Theorem Fifteen has a degree-deviation term that vanishes on regular source graphs. This produces the bound referred to in the question.",
+      "nonvacuity": "The complete graph on two vertices provides an equality example at every allowed parameter, and larger complete graphs also satisfy the hypotheses.",
+      "quantifiers": "The equivalence ranges over all finite connected regular graphs of order at least two at every interior real parameter.",
+      "scope_and_credit": "Kumar and Sharma pose the second question in their conclusion on page fourteen. The fixed Trureturing theorem proves both directions over the stated order and parameter range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf669ef05482782f10939c49aed5ddcedc3fbd20958dc257ed8eb0a24ce87c84",
+  "repository": "lean4human/L4H-20261210-082832-CCE2-KumarSharmaTotalCentredRegularEquality",
+  "reviewer_operation": "site-review--iZMt1YgXuiOTXt9XfQuGTX-KR-lenZoYa9l6Uf1jpo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second further question on printed and PDF page fourteen asks for equality among connected regular graphs in the interior parameter range. Page two defines the centred matrix and the signed total over single-vertex induced deletions. Theorem Fifteen, equation Twelve on page eleven, reduces the bound to twice the original energy for regular graphs because degree deviation vanishes. Theorem Nineteen on page twelve proves strictness for connected nonregular graphs in this parameter range. The frozen manuscript and Lean jointly specify all finite connected regular simple graphs of order at least two and every interior real parameter. Each retained graph supplies its own degree matrix, adjacency matrix, order and mean degree. The fixed Trureturing result proves the full equivalence with order two, answering the original classification question. The other three further questions retain their own scope and source credit.",
+  "source_digest": "fe4087e75bdf433eab5be57662ad2c2d6bcd45b85ad93a0a5a0e78b2332d6e55",
+  "target_id": "proposition"
+}
