@@ -24,6 +24,30 @@
           "value": "定理十九证明参数严格介于零与一之间时连通非正则图的总中心化能量界为严格不等式。正则图的等号分类补齐此范围的连通情形，并确定二阶完全图是阶数至少为二的唯一连通等号图。"
         }
       },
+      "review": {
+        "boundary_cases": "The source order is at least two. Each deletion is nonempty, with singleton deletions of zero centred energy at order two. Both parameter hypotheses are strict. Theorem Twenty gives the separate degree criterion at parameter one.",
+        "correspondence": {
+          "conclusion": "Equality between the total centred deletion energy and twice the original centred energy is equivalent in both directions to graph order exactly two.",
+          "correspondence": "The degree sum identity identifies the frozen mean degree with twice the number of edges divided by the order. Real symmetric trace norms equal the eigenvalue absolute sums. Induced deletions recompute degrees and mean degree in each retained vertex subtype. The resulting equality and graph cardinality match the fixed upstream theorem.",
+          "definitions": "Equations One, Three and Four on page two define the weighted degree-adjacency matrix, the mean-eigenvalue shift and the centred trace norm. The induced vertex deletion and the signed total difference are defined immediately around them. All objects have matching frozen Lean definitions.",
+          "hypotheses": "Theorem Fifteen applies to finite simple undirected graphs of order at least two. The conclusion asks about connected regular graphs for real parameters strictly between zero and one. The frozen antecedents give all these restrictions, using a natural-number regular degree.",
+          "reviewer": "site-review--iZMt1YgXuiOTXt9XfQuGTX-KR-lenZoYa9l6Uf1jpo",
+          "scope": "This is the second question introduced by Further questions concern in the conclusion. The remaining questions concern disconnected centred equality, an optimal degree-deviation coefficient at fixed parameter and order, and equality for the uncentred trace norm at parameters strictly between zero and one half.",
+          "source_statement": "The second question in Section Four, printed page fourteen, asks about equality among regular connected graphs in the total centred bound over the interior parameter range. The frozen proposition gives the complete candidate classification, with equality exactly at order two."
+        },
+        "dependencies": "The frozen target uses Mathlib finite simple graphs, real matrices, Hermitian eigenvalues and finite sums. The graph degree sum identity and real symmetric trace-norm characterization establish the definition correspondence. The solution adapter awaits server and topic CI verification.",
+        "domains": "The vertex type is arbitrary and finite in Type. SimpleGraph supplies undirected loopless adjacency, and finite decidability instances support the graph matrices. The natural-number degree and real parameter are universally quantified.",
+        "evidence": {
+          "audit_sha256": "bb96cdb859ffa8b901bf9cf2657e1e3b84be4378488e775b91911637178729e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf669ef05482782f10939c49aed5ddcedc3fbd20958dc257ed8eb0a24ce87c84"
+        },
+        "nonvacuity": "The complete graph on two vertices satisfies the hypotheses for every interior real parameter. Both retained graphs have zero centred energy, giving equality. Larger complete graphs also satisfy the graph and parameter hypotheses.",
+        "preparer": "site-publication-638ff8342a9be3043afb894ad352c0b1755083fc",
+        "reviewer": "site-review--iZMt1YgXuiOTXt9XfQuGTX-KR-lenZoYa9l6Uf1jpo",
+        "source_sha256": "fe4087e75bdf433eab5be57662ad2c2d6bcd45b85ad93a0a5a0e78b2332d6e55",
+        "target_digest": "8ba56aaea43356f163edbd2ec882b42a31717d9b1150019a77ada911db2e806b"
+      },
       "source": {
         "authors": [
           "Ravinder Kumar",
@@ -35,7 +59,7 @@
         "revision": "638ff8342a9be3043afb894ad352c0b1755083fc",
         "sha256": "fe4087e75bdf433eab5be57662ad2c2d6bcd45b85ad93a0a5a0e78b2332d6e55"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8ba56aaea43356f163edbd2ec882b42a31717d9b1150019a77ada911db2e806b"
     }
   }
