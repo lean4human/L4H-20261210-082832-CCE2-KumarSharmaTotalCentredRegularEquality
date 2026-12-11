@@ -16,12 +16,12 @@
         "en": {
           "statement": "Let $G$ be a finite simple undirected graph with $n=|V(G)|\\ge 2$ vertices and $m=|E(G)|$ edges. Write $A(G)$ for its adjacency matrix and $D(G)$ for the diagonal matrix of vertex degrees. For $0<\\alpha<1$ define\n\n$$\nA_\\alpha(G)=\\alpha D(G)+(1-\\alpha)A(G),\\qquad C_\\alpha(G)=A_\\alpha(G)-\\alpha\\frac{2m}{n}I_n.\n$$\n\nThe centred energy is $E_\\alpha(G)=\\|C_\\alpha(G)\\|_*$, where the trace norm of a real symmetric matrix is the sum of the absolute values of its eigenvalues, counted with multiplicity. Use the same definition for every induced deletion $G-v$, with the degree matrix and mean degree of $G-v$ itself. The total centred deletion energy is\n\n$$\n\\ell^C_\\alpha(G)=\\sum_{v\\in V(G)}\\bigl(E_\\alpha(G)-E_\\alpha(G-v)\\bigr).\n$$\n\nFor regular $G$, Theorem 15 gives $\\ell^C_\\alpha(G)\\le 2E_\\alpha(G)$. Classify equality among connected regular graphs in the interior parameter range. The target is the assertion that for every finite connected regular graph $G$ of order at least two and every $0<\\alpha<1$,\n\n$$\n\\ell^C_\\alpha(G)=2E_\\alpha(G)\\quad\\Longleftrightarrow\\quad |V(G)|=2.\n$$",
           "title": "Kumar–Sharma’s equality problem for total centred energy of connected regular graphs",
-          "value": "Theorem 19 establishes strictness of (12) for connected nonregular graphs when $0<\\alpha<1$. The regular equality classification fills the remaining connected case in this range and identifies $K_2$ as the only connected extremal graph of order at least two."
+          "value": "Theorem 19 establishes strictness of the total centred bound for connected nonregular graphs at parameters strictly between zero and one. The regular equality classification completes the connected case in this range and identifies the complete graph on two vertices as the unique connected extremal graph of order at least two."
         },
         "zh": {
           "statement": "设 $G$ 为有限无向简单图，顶点数为 $n=|V(G)|\\ge 2$，边数为 $m=|E(G)|$。记 $A(G)$ 为邻接矩阵，$D(G)$ 为顶点度数组成的对角矩阵。当 $0<\\alpha<1$ 时，定义\n\n$$\nA_\\alpha(G)=\\alpha D(G)+(1-\\alpha)A(G),\\qquad C_\\alpha(G)=A_\\alpha(G)-\\alpha\\frac{2m}{n}I_n.\n$$\n\n中心化能量为 $E_\\alpha(G)=\\|C_\\alpha(G)\\|_*$，其中实对称矩阵的迹范数等于按重数计的特征值绝对值之和。对每个删点诱导子图 $G-v$ 也采用同一定义，使用该子图自身的度矩阵和平均度。定义总中心化删点能量\n\n$$\n\\ell^C_\\alpha(G)=\\sum_{v\\in V(G)}\\bigl(E_\\alpha(G)-E_\\alpha(G-v)\\bigr).\n$$\n\n对于正则图 $G$，定理 15 给出 $\\ell^C_\\alpha(G)\\le 2E_\\alpha(G)$。原题要求分类内点参数范围内达到等号的连通正则图。本题目标断言，对任意阶数至少为二的有限连通正则图 $G$ 及任意 $0<\\alpha<1$，均有\n\n$$\n\\ell^C_\\alpha(G)=2E_\\alpha(G)\\quad\\Longleftrightarrow\\quad |V(G)|=2.\n$$",
           "title": "Kumar–Sharma 关于连通正则图总中心化能量的等号分类问题",
-          "value": "定理 19 证明 $0<\\alpha<1$ 时连通非正则图在公式 (12) 中满足严格不等式。对正则图的等号分类补齐这个参数范围的连通情形，并确定 $K_2$ 是阶数至少为二的唯一连通等号图。"
+          "value": "定理十九证明参数严格介于零与一之间时连通非正则图的总中心化能量界为严格不等式。正则图的等号分类补齐此范围的连通情形，并确定二阶完全图是阶数至少为二的唯一连通等号图。"
         }
       },
       "source": {
@@ -29,11 +29,11 @@
           "Ravinder Kumar",
           "Piyush Sharma"
         ],
-        "locator": "§4 (Conclusion), printed p. 14 / PDF p. 14, second question in the paragraph beginning “The centred deletion bounds now have a complete equality classification”: “equality among regular connected graphs in the total centred bound for that range”. The range is 0 < α < 1.",
+        "locator": "§4 (Conclusion), printed p. 14 / PDF p. 14, second question in the paragraph beginning “The centred deletion bounds now have a complete equality classification”: “equality among regular connected graphs in the total centred bound for that range”. The parameter is strictly between zero and one.",
         "path": "README.md",
-        "prior_credit": "Kumar and Sharma prove the inequality in Theorem 15 and strictness for connected nonregular graphs in Theorem 19. Their §4 leaves equality among connected regular graphs open. The TrureTuring project proves the complete classification requested here in D5.S3.Combinatorics.SpectralGraph.KumarSharmaCentredEnergy.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. Equality holds precisely at order two.",
-        "revision": "f95e43decad1699e4fa041bbcd8cb740d5aeac04",
-        "sha256": "e29978e96d29375f6c8825f9e999ec7d2677d4086a3fcd7cec3d7c24a54c18ad"
+        "prior_credit": "Kumar and Sharma prove the total bound in Theorem Fifteen and strictness for connected nonregular graphs in Theorem Nineteen. Their conclusion asks for the remaining connected regular equality classification. The Trureturing project proves that equality in the interior parameter range occurs exactly for the complete graph on two vertices, as recorded in the fixed prior-solution reference.",
+        "revision": "638ff8342a9be3043afb894ad352c0b1755083fc",
+        "sha256": "fe4087e75bdf433eab5be57662ad2c2d6bcd45b85ad93a0a5a0e78b2332d6e55"
       },
       "state": "preparing",
       "target_digest": "8ba56aaea43356f163edbd2ec882b42a31717d9b1150019a77ada911db2e806b"
